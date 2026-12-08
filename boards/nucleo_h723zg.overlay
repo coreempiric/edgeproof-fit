@@ -1,0 +1,42 @@
+/*
+ * Default clocks for this application: internal 64 MHz HSI into a 400 MHz PLL
+ * (SYSCLK 400 MHz, HCLK 200 MHz, APB 100 MHz).
+ *
+ * The stock nucleo_h723zg board file uses the ST-LINK 8 MHz HSE bypass and a
+ * 550 MHz PLL. On a NUCLEO-H723ZG that path asserted during early clock setup
+ * (before USART3 was up) and left the core in arch_system_halt().
+ *
+ * JP6 and SB72 must be ON when using Ethernet (see the board dts). The board
+ * already enables the RMII MAC and LAN8742A PHY.
+ */
+&clk_hse { status = "disabled"; };
+
+&clk_hsi {
+	status = "okay";
+	hsi-div = <1>;
+};
+
+&pll {
+	clocks = <&clk_hsi>;
+	div-m = <32>;      /* 64 MHz / 32 = 2 MHz PLL input */
+	mul-n = <200>;     /* VCO = 400 MHz */
+	div-p = <1>;       /* 400 MHz SYSCLK */
+	div-q = <4>;
+	div-r = <2>;
+	status = "okay";
+};
+
+/* PLL2 and FDCAN depend on HSE in the board file; neither is used here. */
+&pll2 { status = "disabled"; };
+&fdcan1 { status = "disabled"; };
+
+&rcc {
+	clocks = <&pll>;
+	clock-frequency = <DT_FREQ_M(400)>;
+	d1cpre = <1>;
+	hpre = <2>;        /* HCLK: 200 MHz */
+	d1ppre = <2>;      /* APB3: 100 MHz */
+	d2ppre1 = <2>;     /* APB1: 100 MHz */
+	d2ppre2 = <2>;     /* APB2: 100 MHz */
+	d3ppre = <2>;      /* APB4: 100 MHz */
+};

@@ -1,0 +1,266 @@
+{
+  "channel": "drive_end",
+  "counts_balanced": {
+    "ball": 824,
+    "inner_race": 824,
+    "normal": 824,
+    "outer_race": 824
+  },
+  "data_used": "CWRU",
+  "feature": "64-band log power spectrum of a 1024-sample Hann-windowed frame",
+  "fetch": {
+    "100": {
+      "path": "model/data/raw/100.mat",
+      "sha256": "88a5990cb541320e91505a1d72139e1993500ffe6e292a451011667f4138ca78",
+      "status": "cached"
+    },
+    "105": {
+      "path": "model/data/raw/105.mat",
+      "sha256": "f80b0ea04fd06b372a0eaec7c056543ea37e4bb4727a5b173d2a5bacd2aa9cab",
+      "status": "cached"
+    },
+    "106": {
+      "path": "model/data/raw/106.mat",
+      "sha256": "e5cec7cdd138e6cd1deb9ed8634e5aaa9bc1bd7094ddc075bff606580eb6e883",
+      "status": "cached"
+    },
+    "107": {
+      "path": "model/data/raw/107.mat",
+      "sha256": "111ba8996a115684661a13c913bd74d8029a59294492f88aec7b03e175fdd388",
+      "status": "cached"
+    },
+    "108": {
+      "path": "model/data/raw/108.mat",
+      "sha256": "d415f0e65128bfa0b118c2051c988fb0dc6ce3e4c8aa45fdc5ad1d0967462e7d",
+      "status": "cached"
+    },
+    "118": {
+      "path": "model/data/raw/118.mat",
+      "sha256": "b00628f8dd8d1d930af77fa465d1e5cdb385fe259489053f91f3680bda7f640e",
+      "status": "cached"
+    },
+    "119": {
+      "path": "model/data/raw/119.mat",
+      "sha256": "bc72d9df7668219e004a0f711232b23ec0aed393eb9bd8f9f5483426f6b51330",
+      "status": "cached"
+    },
+    "120": {
+      "path": "model/data/raw/120.mat",
+      "sha256": "e0b7a584c49af52335ff0904a97d4afcf02d045625c582de63a7c85ce10b489c",
+      "status": "cached"
+    },
+    "121": {
+      "path": "model/data/raw/121.mat",
+      "sha256": "52f686e984ba8e9b04a047a57416271cdb322cee57ee105dce58926a24b966cb",
+      "status": "cached"
+    },
+    "130": {
+      "path": "model/data/raw/130.mat",
+      "sha256": "35a095307d0971477049b343a1b5981dde465a58fb7f233ad89b035068c1717d",
+      "status": "cached"
+    },
+    "131": {
+      "path": "model/data/raw/131.mat",
+      "sha256": "7883f7b83beadc54b2f301767f9145ce07055707182fb0278fdf0a6bb53ce3cb",
+      "status": "cached"
+    },
+    "132": {
+      "path": "model/data/raw/132.mat",
+      "sha256": "17a69ed5d2270b42532e678e35bbe2fa04a2cc413cf2bf9e88c7692de8662d18",
+      "status": "cached"
+    },
+    "133": {
+      "path": "model/data/raw/133.mat",
+      "sha256": "53f076cb0d905cf46bffaee7736abce8224ffed777deed03c0c863d762a90c71",
+      "status": "cached"
+    },
+    "97": {
+      "path": "model/data/raw/97.mat",
+      "sha256": "16bf48babcf1c7ac224bc1a81cd9eafdb27e42d5cf559761907e067e8eeadf3c",
+      "status": "cached"
+    },
+    "98": {
+      "path": "model/data/raw/98.mat",
+      "sha256": "37e6612c05e65c415dcfa2ab27a3fda648a5863160fa898b884a14743044e045",
+      "status": "cached"
+    },
+    "99": {
+      "path": "model/data/raw/99.mat",
+      "sha256": "4b97e6b5361f45efb6951dc3b1aebcdb3b89cb69d0f96d6f5c297dd9f45eee75",
+      "status": "cached"
+    }
+  },
+  "files": [
+    {
+      "class": "normal",
+      "fs_src": 48000,
+      "id": 97,
+      "path": "97.mat",
+      "rpm": 1796,
+      "samples_at_12k": 60985,
+      "sha256": "16bf48babcf1c7ac224bc1a81cd9eafdb27e42d5cf559761907e067e8eeadf3c",
+      "windows": 118
+    },
+    {
+      "class": "normal",
+      "fs_src": 48000,
+      "id": 98,
+      "path": "98.mat",
+      "rpm": null,
+      "samples_at_12k": 120976,
+      "sha256": "37e6612c05e65c415dcfa2ab27a3fda648a5863160fa898b884a14743044e045",
+      "windows": 235
+    },
+    {
+      "class": "normal",
+      "fs_src": 48000,
+      "id": 99,
+      "path": "99.mat",
+      "rpm": null,
+      "samples_at_12k": 120976,
+      "sha256": "4b97e6b5361f45efb6951dc3b1aebcdb3b89cb69d0f96d6f5c297dd9f45eee75",
+      "windows": 235
+    },
+    {
+      "class": "normal",
+      "fs_src": 48000,
+      "id": 100,
+      "path": "100.mat",
+      "rpm": 1725,
+      "samples_at_12k": 121411,
+      "sha256": "88a5990cb541320e91505a1d72139e1993500ffe6e292a451011667f4138ca78",
+      "windows": 236
+    },
+    {
+      "class": "inner_race",
+      "fs_src": 12000,
+      "id": 105,
+      "path": "105.mat",
+      "rpm": 1797,
+      "samples_at_12k": 121265,
+      "sha256": "f80b0ea04fd06b372a0eaec7c056543ea37e4bb4727a5b173d2a5bacd2aa9cab",
+      "windows": 235
+    },
+    {
+      "class": "inner_race",
+      "fs_src": 12000,
+      "id": 106,
+      "path": "106.mat",
+      "rpm": 1772,
+      "samples_at_12k": 121991,
+      "sha256": "e5cec7cdd138e6cd1deb9ed8634e5aaa9bc1bd7094ddc075bff606580eb6e883",
+      "windows": 237
+    },
+    {
+      "class": "inner_race",
+      "fs_src": 12000,
+      "id": 107,
+      "path": "107.mat",
+      "rpm": 1748,
+      "samples_at_12k": 122136,
+      "sha256": "111ba8996a115684661a13c913bd74d8029a59294492f88aec7b03e175fdd388",
+      "windows": 237
+    },
+    {
+      "class": "inner_race",
+      "fs_src": 12000,
+      "id": 108,
+      "path": "108.mat",
+      "rpm": 1721,
+      "samples_at_12k": 122917,
+      "sha256": "d415f0e65128bfa0b118c2051c988fb0dc6ce3e4c8aa45fdc5ad1d0967462e7d",
+      "windows": 239
+    },
+    {
+      "class": "ball",
+      "fs_src": 12000,
+      "id": 118,
+      "path": "118.mat",
+      "rpm": 1796,
+      "samples_at_12k": 122571,
+      "sha256": "b00628f8dd8d1d930af77fa465d1e5cdb385fe259489053f91f3680bda7f640e",
+      "windows": 238
+    },
+    {
+      "class": "ball",
+      "fs_src": 12000,
+      "id": 119,
+      "path": "119.mat",
+      "rpm": 1772,
+      "samples_at_12k": 121410,
+      "sha256": "bc72d9df7668219e004a0f711232b23ec0aed393eb9bd8f9f5483426f6b51330",
+      "windows": 236
+    },
+    {
+      "class": "ball",
+      "fs_src": 12000,
+      "id": 120,
+      "path": "120.mat",
+      "rpm": 1748,
+      "samples_at_12k": 121556,
+      "sha256": "e0b7a584c49af52335ff0904a97d4afcf02d045625c582de63a7c85ce10b489c",
+      "windows": 236
+    },
+    {
+      "class": "ball",
+      "fs_src": 12000,
+      "id": 121,
+      "path": "121.mat",
+      "rpm": 1722,
+      "samples_at_12k": 121556,
+      "sha256": "52f686e984ba8e9b04a047a57416271cdb322cee57ee105dce58926a24b966cb",
+      "windows": 236
+    },
+    {
+      "class": "outer_race",
+      "fs_src": 12000,
+      "id": 130,
+      "path": "130.mat",
+      "rpm": 1796,
+      "samples_at_12k": 121991,
+      "sha256": "35a095307d0971477049b343a1b5981dde465a58fb7f233ad89b035068c1717d",
+      "windows": 237
+    },
+    {
+      "class": "outer_race",
+      "fs_src": 12000,
+      "id": 131,
+      "path": "131.mat",
+      "rpm": 1773,
+      "samples_at_12k": 122426,
+      "sha256": "7883f7b83beadc54b2f301767f9145ce07055707182fb0278fdf0a6bb53ce3cb",
+      "windows": 238
+    },
+    {
+      "class": "outer_race",
+      "fs_src": 12000,
+      "id": 132,
+      "path": "132.mat",
+      "rpm": 1750,
+      "samples_at_12k": 121410,
+      "sha256": "17a69ed5d2270b42532e678e35bbe2fa04a2cc413cf2bf9e88c7692de8662d18",
+      "windows": 236
+    },
+    {
+      "class": "outer_race",
+      "fs_src": 12000,
+      "id": 133,
+      "path": "133.mat",
+      "rpm": 1725,
+      "samples_at_12k": 122571,
+      "sha256": "53f076cb0d905cf46bffaee7736abce8224ffed777deed03c0c863d762a90c71",
+      "windows": 238
+    }
+  ],
+  "fs_hz": 12000,
+  "hop": 512,
+  "licence_note": "Public research recordings from Case Western Reserve University Bearing Data Center. Raw .mat files are not redistributed here; fetch them from the official site and follow CWRU terms of use.",
+  "n_test": 500,
+  "n_train": 2304,
+  "n_val": 492,
+  "n_windows": 3296,
+  "seed": 42,
+  "source": "CWRU Bearing Data Center",
+  "source_url": "https://engineering.case.edu/bearingdatacenter",
+  "window": 1024
+}

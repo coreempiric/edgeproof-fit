@@ -1,0 +1,74 @@
+{
+  "accuracy": {
+    "drop_points": -0.2,
+    "float_keras_test": 0.976,
+    "float_tflite_test": 0.976,
+    "int8_tflite_test": 0.978,
+    "source": "host (held-out test set)"
+  },
+  "class_names": [
+    "normal",
+    "inner_race",
+    "outer_race",
+    "ball"
+  ],
+  "data_used": "CWRU",
+  "energy": {
+    "source": "to be measured on board",
+    "uJ_per_inference": null
+  },
+  "firmware": {
+    "bss_bytes": 180449,
+    "data_bytes": 8920,
+    "elf": "build/zephyr/zephyr.elf",
+    "flash_bytes": 466384,
+    "ram_bytes": 189369,
+    "source": "measured from west build (zephyr.elf, arm-zephyr-eabi-size)",
+    "text_bytes": 457464
+  },
+  "input": {
+    "fs_hz": 12000,
+    "n_bands": 64,
+    "window": 1024
+  },
+  "latency": {
+    "host_ms_median": 0.0076,
+    "host_source": "host, not target",
+    "on_board_cycles": null,
+    "on_board_us": null,
+    "source": "to be measured on board"
+  },
+  "model_name": "bearing_cnn",
+  "n_test": 500,
+  "quantization": {
+    "input_scale": 0.02479700930416584,
+    "input_zero_point": 16,
+    "output_scale": 0.00390625,
+    "output_zero_point": -128,
+    "scheme": "full integer post-training, int8 in/out"
+  },
+  "seed": 42,
+  "size": {
+    "float_tflite_bytes": 8440,
+    "int8_tflite_bytes": 7936,
+    "source": "host file size"
+  },
+  "tflite_opcodes": [
+    "EXPAND_DIMS",
+    "CONV_2D",
+    "RESHAPE",
+    "EXPAND_DIMS",
+    "MAX_POOL_2D",
+    "RESHAPE",
+    "EXPAND_DIMS",
+    "CONV_2D",
+    "RESHAPE",
+    "MEAN",
+    "FULLY_CONNECTED",
+    "FULLY_CONNECTED",
+    "SOFTMAX",
+    "DELEGATE",
+    "DELEGATE",
+    "DELEGATE"
+  ]
+}

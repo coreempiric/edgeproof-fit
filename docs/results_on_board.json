@@ -1,0 +1,17 @@
+{
+  "latency": {
+    "on_board_us": null,
+    "on_board_cycles": null,
+    "core_hz": 400000000,
+    "n_samples": null,
+    "median_cycles": null,
+    "max_cycles": null,
+    "source": "to be measured on board"
+  },
+  "energy": {
+    "uJ_per_inference": null,
+    "voltage_v": null,
+    "method": null,
+    "source": "to be measured on board"
+  }
+}

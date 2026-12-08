@@ -1,0 +1,26 @@
+# Optional. Use this only to bootstrap a fresh Zephyr 4.5 workspace with this
+# application as the manifest repo:
+#
+#   cd <parent of this checkout>
+#   west init -l edgeproof-fit
+#   west update
+#
+# If you already have a Zephyr 4.5 workspace, ignore this file. Enable
+# tflite-micro in that workspace instead (see docs/flashing.md).
+# cmsis-nn is a default Zephyr module and comes in with a normal west update.
+manifest:
+  remotes:
+    - name: zephyrproject
+      url-base: https://github.com/zephyrproject-rtos
+  projects:
+    - name: zephyr
+      remote: zephyrproject
+      revision: v4.5.0
+      import: true
+    - name: tflite-micro
+      remote: zephyrproject
+      repo-path: tflite-micro
+      revision: 43b2a106a391dd8a099ac47f2ae858630a397264
+      path: modules/lib/tflite-micro
+  self:
+    path: edgeproof-fit

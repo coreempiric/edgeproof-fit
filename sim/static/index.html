@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edgeproof Fit · CoreEmpiric</title>
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --panel: #13171d;
+      --panel-2: #181d25;
+      --line: #2a3140;
+      --text: #e8eaed;
+      --muted: #8b93a1;
+      --faint: #5c6573;
+      --accent: #5ee0c4;
+      --accent-dim: #1c4f46;
+      --ok: #7dcea0;
+      --pending: #d4b45a;
+      --warn: #e07a5f;
+      --normal: #8ab4f8;
+      --inner: #5ee0c4;
+      --outer: #f5c16c;
+      --ball: #d4a1e8;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--text);
+      font: 15px/1.45 "Segoe UI", system-ui, sans-serif;
+    }
+    body { min-height: 100vh; }
+    header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      padding: 22px 32px 16px; border-bottom: 1px solid var(--line);
+      gap: 24px;
+    }
+    .brand { display: flex; flex-direction: column; gap: 4px; }
+    .brand .co {
+      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--accent); font-weight: 600;
+    }
+    h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: 0.02em; }
+    .sub { color: var(--muted); font-size: 13px; }
+    .tagrow { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+    .tag {
+      border: 1px solid var(--line); background: var(--panel);
+      padding: 5px 10px; border-radius: 999px; font-size: 12px; color: var(--muted);
+    }
+    .tag.mode { border-color: var(--accent-dim); color: var(--accent); }
+    .oneliner {
+      padding: 10px 32px 0; color: var(--text); font-size: 14px;
+    }
+    .oneliner span.pending { color: var(--pending); }
+    main {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 16px;
+      padding: 16px 32px 28px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 18px 18px;
+    }
+    .card h2 {
+      margin: 0 0 12px; font-size: 11px; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+    }
+    .wave { grid-column: 1; grid-row: 1; }
+    .pred { grid-column: 2; grid-row: 1; }
+    .table-card { grid-column: 1 / span 2; grid-row: 2; }
+    canvas {
+      width: 100%; height: 280px; display: block;
+      background: var(--panel-2); border-radius: 8px;
+    }
+    .wave-meta { display: flex; justify-content: space-between; margin-top: 8px; color: var(--faint); font-size: 12px; }
+    .pred-name {
+      font-size: 28px; font-weight: 600; margin: 4px 0 2px;
+      letter-spacing: 0.03em; text-transform: uppercase;
+    }
+    .pred-conf { font-size: 32px; font-weight: 500; color: var(--accent); }
+    .true { color: var(--muted); font-size: 12px; margin-bottom: 16px; }
+    .barrow { display: grid; grid-template-columns: 110px 1fr 48px; gap: 8px; align-items: center; margin: 8px 0; }
+    .barrow .label { font-size: 12px; color: var(--muted); }
+    .bar { height: 8px; background: #0f1318; border-radius: 99px; overflow: hidden; }
+    .bar > i { display: block; height: 100%; border-radius: 99px; width: 0; background: var(--accent); }
+    .barrow .pct { font-size: 12px; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--faint); font-weight: 600; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+    td.num { font-variant-numeric: tabular-nums; }
+    td.src { color: var(--muted); }
+    .pending { color: var(--pending); }
+    footer {
+      padding: 0 32px 24px; color: var(--faint); font-size: 12px;
+      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .cls-normal { color: var(--normal); }
+    .cls-inner_race { color: var(--inner); }
+    .cls-outer_race { color: var(--outer); }
+    .cls-ball { color: var(--ball); }
+    i.fill-normal { background: var(--normal); }
+    i.fill-inner_race { background: var(--inner); }
+    i.fill-outer_race { background: var(--outer); }
+    i.fill-ball { background: var(--ball); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="co">CoreEmpiric</div>
+      <h1>Edgeproof Fit</h1>
+      <div class="sub">Vibration fault classifier · float baseline to int8 on the target board</div>
+    </div>
+    <div class="tagrow">
+      <span class="tag" id="tag-hw">NUCLEO-H723ZG</span>
+      <span class="tag" id="tag-os">Zephyr RTOS 4.5</span>
+      <span class="tag mode" id="tag-mode">connecting…</span>
+    </div>
+  </header>
+  <div class="oneliner" id="oneliner">Loading measurements…</div>
+  <main>
+    <section class="card wave">
+      <h2>Vibration window</h2>
+      <canvas id="wave" width="1200" height="280"></canvas>
+      <div class="wave-meta">
+        <span id="wave-info">12 kHz · 1024 samples</span>
+        <span id="wave-idx">—</span>
+      </div>
+    </section>
+    <section class="card pred">
+      <h2>Predicted class</h2>
+      <div class="pred-name" id="pred-name">—</div>
+      <div class="pred-conf" id="pred-conf">—</div>
+      <div class="true" id="true-line"></div>
+      <div id="bars"></div>
+    </section>
+    <section class="card table-card">
+      <h2>Float vs int8</h2>
+      <table>
+        <thead>
+          <tr><th>Metric</th><th>Float</th><th>int8</th><th>Source</th></tr>
+        </thead>
+        <tbody id="metrics-body">
+          <tr><td colspan="4">Loading…</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <footer>
+    <div id="footer-data">Data source loading…</div>
+    <div>View only · no claims of certification or system-level safety</div>
+  </footer>
+  <script>
+    const CLASS_LABEL = {
+      normal: "Normal",
+      inner_race: "Inner race",
+      outer_race: "Outer race",
+      ball: "Ball"
+    };
+    const canvas = document.getElementById("wave");
+    const ctx = canvas.getContext("2d");
+
+    function prettyClass(name) {
+      return CLASS_LABEL[name] || name || "—";
+    }
+    function fmtPct(x) {
+      if (x == null || Number.isNaN(x)) return "—";
+      return (x * 100).toFixed(1) + "%";
+    }
+    function fmtBytes(n) {
+      if (n == null) return "—";
+      if (n < 1024) return n + " B";
+      return (n / 1024).toFixed(1) + " KB";
+    }
+    function pending(text) {
+      return '<span class="pending">' + text + "</span>";
+    }
+
+    function drawWave(samples) {
+      const w = canvas.width, h = canvas.height;
+      ctx.fillStyle = "#181d25";
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = "#2a3140";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, h / 2);
+      ctx.lineTo(w, h / 2);
+      ctx.stroke();
+      if (!samples || !samples.length) return;
+      let peak = 0;
+      for (const v of samples) peak = Math.max(peak, Math.abs(v));
+      if (peak < 1e-9) peak = 1;
+      ctx.strokeStyle = "#5ee0c4";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      samples.forEach((v, i) => {
+        const x = (i / (samples.length - 1)) * w;
+        const y = h / 2 - (v / peak) * (h * 0.42);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    }
+
+    function renderBars(scores) {
+      const names = Object.keys(CLASS_LABEL);
+      const el = document.getElementById("bars");
+      el.innerHTML = names.map(n => {
+        const v = scores && scores[n] != null ? scores[n] : 0;
+        const pct = Math.max(0, Math.min(100, v * 100));
+        return '<div class="barrow"><div class="label">' + prettyClass(n) +
+          '</div><div class="bar"><i class="fill-' + n + '" style="width:' + pct.toFixed(1) +
+          '%"></i></div><div class="pct">' + pct.toFixed(0) + '%</div></div>';
+      }).join("");
+    }
+
+    function renderMetrics(m) {
+      const accF = m.accuracy && m.accuracy.float_keras_test;
+      const accI = m.accuracy && m.accuracy.int8_tflite_test;
+      const drop = m.accuracy && m.accuracy.drop_points;
+      const dropTxt = (drop == null) ? "—" :
+        (Math.abs(drop) < 0.05 ? "0 pts" : (drop > 0 ? drop.toFixed(2) + " pts" : Math.abs(drop).toFixed(2) + " pts (int8 higher on this split)"));
+      const flash = m.firmware && m.firmware.flash_bytes;
+      const ram = m.firmware && m.firmware.ram_bytes;
+      const lat = m.latency && m.latency.on_board_us;
+      const energy = m.energy && m.energy.uJ_per_inference;
+      const hostLat = m.latency && m.latency.host_ms_median;
+      const rows = [
+        ["Accuracy (test)",
+          fmtPct(accF),
+          fmtPct(accI),
+          (m.accuracy && m.accuracy.source) || "host (held-out test set)"],
+        ["Model size",
+          fmtBytes(m.size && m.size.float_tflite_bytes),
+          fmtBytes(m.size && m.size.int8_tflite_bytes),
+          (m.size && m.size.source) || "host file size"],
+        ["Firmware flash",
+          "—",
+          flash == null ? pending("pending west build") : fmtBytes(flash),
+          (m.firmware && m.firmware.source) || "pending west build"],
+        ["Firmware RAM",
+          "—",
+          ram == null ? pending("pending west build") : fmtBytes(ram),
+          (m.firmware && m.firmware.source) || "pending west build"],
+        ["Latency / inference",
+          hostLat != null ? hostLat.toFixed(2) + " ms" : "—",
+          lat == null ? pending("to be measured on board") : (lat / 1000).toFixed(2) + " ms",
+          lat == null
+            ? "target: to be measured on board" + (hostLat != null ? " · float/host column is host, not target" : "")
+            : "measured on board"],
+        ["Energy / inference",
+          "—",
+          energy == null ? pending("to be measured on board") : energy.toFixed(1) + " µJ",
+          (m.energy && m.energy.source) || "to be measured on board"]
+      ];
+      document.getElementById("metrics-body").innerHTML = rows.map(r =>
+        "<tr><td>" + r[0] + "</td><td class='num'>" + r[1] + "</td><td class='num'>" + r[2] +
+        "</td><td class='src'>" + r[3] + "</td></tr>"
+      ).join("");
+
+      const int8kb = m.size && m.size.int8_tflite_bytes != null
+        ? (m.size.int8_tflite_bytes / 1024).toFixed(1) : "—";
+      const flashTxt = flash != null ? fmtBytes(flash) + " flash" : "flash pending";
+      const accLine = (accF != null && accI != null)
+        ? ("accuracy " + fmtPct(accF) + " float → " + fmtPct(accI) + " int8, drop " + dropTxt)
+        : "accuracy pending";
+      document.getElementById("oneliner").innerHTML =
+        "int8 model " + int8kb + " KB · " + flashTxt + " · " + accLine +
+        " · latency and energy <span class='pending'>to be measured on board</span>.";
+      if (m.data_used) {
+        document.getElementById("footer-data").textContent =
+          "Data: " + (m.data_used === "CWRU"
+            ? "CWRU Bearing Data Center (drive-end, official site). Generated windows match the published recordings."
+            : "synthetic generator (sine + harmonics + noise + fault bursts).");
+      }
+    }
+
+    async function poll() {
+      try {
+        const [st, win, met] = await Promise.all([
+          fetch("/api/status").then(r => r.json()),
+          fetch("/api/window").then(r => r.json()),
+          fetch("/api/metrics").then(r => r.json())
+        ]);
+        const mode = st.mode === "board" ? "Board" : "PC simulator";
+        document.getElementById("tag-mode").textContent = mode;
+        if (st.device) document.getElementById("tag-hw").textContent = st.device;
+        if (st.rtos) document.getElementById("tag-os").textContent = st.rtos;
+        drawWave(win.waveform || []);
+        const cls = win.pred_class || "—";
+        const nameEl = document.getElementById("pred-name");
+        nameEl.textContent = prettyClass(cls);
+        nameEl.className = "pred-name cls-" + cls;
+        document.getElementById("pred-conf").textContent = fmtPct(win.confidence);
+        const truth = win.true_class
+          ? ("Label in replay: " + prettyClass(win.true_class))
+          : "";
+        const self = st.self_test_ran
+          ? (" · self-test " + (st.self_test_ok ? "pass" : "mismatch " + st.self_test_mismatches) +
+             " (" + st.self_test_tested + " goldens)")
+          : "";
+        document.getElementById("true-line").textContent = truth + self;
+        renderBars(win.scores || {});
+        document.getElementById("wave-info").textContent =
+          (win.fs_hz || 12000).toLocaleString() + " Hz · 1024-sample window, 256-point display";
+        document.getElementById("wave-idx").textContent =
+          "window " + ((win.window_index || 0) + 1) + " / " + (win.windows_total || "—");
+        renderMetrics(met);
+      } catch (err) {
+        document.getElementById("tag-mode").textContent = "connecting…";
+      }
+    }
+    renderBars({});
+    poll();
+    setInterval(poll, 200);
+  </script>
+</body>
+</html>

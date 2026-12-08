@@ -1,0 +1,4 @@
+/* Disable the host TAP node; this build uses offloaded sockets instead. */
+&zeth0 {
+	status = "disabled";
+};
