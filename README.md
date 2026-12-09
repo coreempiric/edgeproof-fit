@@ -4,23 +4,20 @@
 
 **Hardware:** NUCLEO-H723ZG (STM32H723ZG)
 **OS:** Zephyr RTOS 4.5
-**Runtime:** TensorFlow Lite Micro (int8 on the board), plus a PC simulator with the same UI.
+**Runtime:** TensorFlow Lite Micro (int8 on the board).
 
-## Demo (PC simulator)
+## Board demo
 
-This clip is the PC simulator replaying the same dashboard the board serves. A board recording can replace it once the Nucleo is on the bench.
+[![Edgeproof Fit board demo](docs/media/board-demo.gif)](docs/media/board-demo.mp4)
 
-<video src="docs/media/demo.mp4" autoplay loop muted playsinline controls width="100%"></video>
-
-[Animated GIF preview](docs/media/demo.gif) (12 s; the mp4 is the full 45 s clip)
+Recorded on the NUCLEO-H723ZG. Click the preview for the full video ([board-demo.mp4](docs/media/board-demo.mp4)).
 
 ## What this project does
 
 - Takes a bearing-vibration fault classifier from a float baseline to an int8 TFLite Micro model.
 - Runs that int8 model on the **NUCLEO-H723ZG** under **Zephyr RTOS 4.5**.
-- Serves a view-only web UI over Ethernet (same page on the board and on a PC).
+- Serves a view-only web UI over Ethernet.
 - Reports accuracy, flash and RAM from real host tests and a real `west` build. Latency and energy stay unset until they are measured on the board.
-- Works without a board: `python sim/server.py` replays the same model and the same dashboard.
 
 This is one of two [Edgeproof](../README.md) demos by CoreEmpiric. The other is [Edgeproof Bounds](../edgeproof-bounds/).
 
@@ -34,31 +31,13 @@ rm -rf build && west build -b nucleo_h723zg .
 west flash -r openocd
 ```
 
-If the board refuses to halt:
-
-```bash
-west flash -r openocd --cmd-pre-init 'reset_config srst_only srst_nogate connect_assert_srst'
-```
+That command is enough. `CMakeLists.txt` clears the board script's `connect_assert_srst` (STM32H7 cannot be examined while NRST is held). Do not pass `connect_assert_srst` yourself, and do not hold the black reset button during the command. If OpenOCD reports `AP write error, reset will not halt`, tap the button once, release it, and run the command again. After a write that stops at `pc: 0x20000064`, tap the button once to start the image.
 
 The default image uses the internal 64 MHz HSI and a 400 MHz PLL (SYSCLK 400 MHz, HCLK 200 MHz, APB 100 MHz), set in `boards/nucleo_h723zg.overlay`. The stock board clock (ST-LINK 8 MHz HSE bypass, 550 MHz PLL) panicked during early clock setup on a NUCLEO-H723ZG before UART was up.
 
 You can also copy `build/zephyr/zephyr.bin` onto the `NOD_H723ZG` drive. Default IPv4 is `192.0.2.1/24` (set in `prj.conf`). On a direct cable, set the PC to `192.0.2.3/24` with no gateway. Full notes, including a blank-console / no-ping checklist: [`docs/flashing.md`](docs/flashing.md).
 
 ## Quick start
-
-### PC simulator
-
-No board required. Uses the same `sim/static/index.html` and the same int8 model.
-
-```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-# artifacts in model/artifacts/ are already exported; or regenerate:
-# python model/generate_data.py && python model/train.py
-python sim/server.py          # http://127.0.0.1:8080
-```
-
-Open the URL. The badge says “PC simulator”.
 
 ### native_sim (no board)
 
@@ -110,10 +89,10 @@ LD1 (green, `led0`) blinks twice when `main` starts, then stays on once the netw
 CMakeLists.txt, prj.conf, linker/, boards/
             out-of-tree Zephyr 4.5 application (NUCLEO-H723ZG; native_sim overlay)
 src/        firmware sources
-sim/        PC simulator and the dashboard (sim/static)
+sim/static/ dashboard page, embedded in the firmware (gzip) and served at /
 model/      data, training, export
 docs/       architecture, method, data, flashing, results, media
-scripts/    optional build helper, demo recording, native_sim check
+scripts/    optional build helper, native_sim check
 tests/      C vs Python feature check
 west.yml    optional: bootstrap a fresh workspace
 LICENSE

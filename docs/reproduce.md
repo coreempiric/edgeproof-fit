@@ -10,7 +10,6 @@ pip install -r requirements.txt
 python model/generate_data.py      # fetches CWRU, or --synthetic
 python model/train.py              # float train, int8 convert, C export
 python -m pytest tests    # C vs Python feature check
-python sim/server.py               # dashboard at http://127.0.0.1:8080
 ```
 
 Seed 42 is fixed in `model/common.py`. The split, scaler, and export all use it.

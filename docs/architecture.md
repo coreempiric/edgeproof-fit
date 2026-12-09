@@ -1,6 +1,6 @@
 # Architecture
 
-Edgeproof Fit uses two runtimes that share one dashboard and one int8 model.
+Edgeproof Fit runs the int8 model on the NUCLEO-H723ZG and serves the dashboard over Ethernet.
 
 ```
 CWRU recordings (or synthetic fallback)
@@ -14,11 +14,9 @@ CWRU recordings (or synthetic fallback)
         ▼
  post-training int8 TFLite  →  C array in firmware
         │
-        ├───────────── NUCLEO-H723ZG / Zephyr 4.5
-        │                 TFLite Micro + Ethernet HTTP
-        │
-        └───────────── PC simulator
-                          same UI, same int8 model
+        ▼
+  NUCLEO-H723ZG / Zephyr 4.5
+  TFLite Micro + Ethernet HTTP
 ```
 
 ## Board path
@@ -29,17 +27,13 @@ CWRU recordings (or synthetic fallback)
 - TFLite Micro invokes the int8 model. DWT counts cycles around `Invoke()`.
 - On boot, eight golden vectors are checked against the exported int8 outputs (±1 LSB).
 
-## PC path
-
-`python sim/server.py` serves `sim/static/index.html` and `/api/*` and steps the same replay set through `model_int8.tflite`. Host inference time is labelled "host, not target".
-
 ## API
 
 | Path | Role |
 |------|------|
 | `GET /` | Dashboard (gzip on the board) |
 | `GET /api/health` | Liveness |
-| `GET /api/status` | Device, mode (`board` or `simulator`), self-test |
+| `GET /api/status` | Device, mode (`board`, or `native_sim` for the host build), self-test |
 | `GET /api/window` | Waveform, class, scores |
 | `GET /api/metrics` | Float vs int8 table payload |
 

@@ -72,7 +72,8 @@ static bool net_is_up(void)
 }
 #endif
 
-#define REPLAY_STACK_SIZE 8192
+/* Invoke() plus the snapshot, with room for an Ethernet IRQ frame. */
+#define REPLAY_STACK_SIZE 16384
 #define REPLAY_PERIOD_MS  200
 
 static K_MUTEX_DEFINE(snap_mutex);

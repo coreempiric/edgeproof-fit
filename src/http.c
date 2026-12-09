@@ -37,7 +37,7 @@ static uint16_t fit_http_port = 80;
 #endif
 
 
-HTTP_SERVICE_DEFINE(fit_http_service, NULL, &fit_http_port, 2, 4, NULL, NULL, NULL);
+HTTP_SERVICE_DEFINE(fit_http_service, NULL, &fit_http_port, 4, 4, NULL, NULL, NULL);
 
 HTTP_RESOURCE_DEFINE(index_resource, fit_http_service, "/", &index_html_detail);
 

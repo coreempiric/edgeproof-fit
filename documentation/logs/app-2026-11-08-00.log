@@ -1,4 +1,0 @@
-[app] 2026-11-08T00:45:57.38Z   INFO doctest_bundle_2024::__doctest_0: telemetry ready
-[app] 2026-11-08T00:45:57.38Z   WARN doctest_bundle_2024::__doctest_0: something odd
-[app] 2026-11-08T00:45:57.38Z  ERROR doctest_bundle_2024::__doctest_0: failure code=1
-[app] 2026-11-08T00:45:57.38Z   INFO telemetry::telemetry: Telemetry shutting down - flushing logs

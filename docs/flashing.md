@@ -43,11 +43,7 @@ The default build applies `boards/nucleo_h723zg.overlay` automatically: internal
 west flash -r openocd
 ```
 
-If the board refuses to halt, pass the system-reset sequence used in the Zephyr board file:
-
-```bash
-west flash -r openocd --cmd-pre-init 'reset_config srst_only srst_nogate connect_assert_srst'
-```
+That command is enough. `CMakeLists.txt` clears the board script's `connect_assert_srst` before `init`. `connect_assert_srst` makes this STM32H7 fail examine (`AP write error, reset will not halt`) because AXI is down while NRST is held. Do not pass that flag, and do not hold the black reset button during the command. If examine fails with that error while the flag is already `connect_deassert_srst`, tap the button once, release it, and run the command again. A finished write often leaves the core stopped at `pc: 0x20000064`; tap the button once to start the image.
 
 The board default runner is STM32CubeProgrammer (`west flash` with no `-r`). As a last resort, copy `build/zephyr/zephyr.bin` onto the `NOD_H723ZG` mass-storage drive exposed by the ST-Link.
 
@@ -77,7 +73,7 @@ This image does not drive LD3 (red, PB14). A solid red LED next to the ST-LINK i
 Checks that match a silent USART3 and unanswered ARP after a flash:
 
 1. **Serial path.** Open the ST-LINK VCP (`/dev/ttyACM*` on Linux, `COMx` on Windows), 115200 8N1, flow control OFF. Reset the board after opening the port. If Zephyr `hello_world` on this board also prints nothing, the issue is the COM port or the ST-LINK, not this application.
-2. **Confirm the image is the one you just built.** `west flash` (default STM32CubeProgrammer), or `west flash -r openocd`, or copy `build/zephyr/zephyr.bin` onto `NOD_H723ZG`. If OpenOCD will not halt the core, use `--cmd-pre-init 'reset_config srst_only srst_nogate connect_assert_srst'`.
+2. **Confirm the image is the one you just built.** `west flash` (default STM32CubeProgrammer), or `west flash -r openocd`, or copy `build/zephyr/zephyr.bin` onto `NOD_H723ZG`. `west flash -r openocd` already uses the H7-safe reset mode from `CMakeLists.txt`. Do not add `connect_assert_srst`.
 3. **What the console should show** (115200, USART3), in roughly this order:
 
    ```
@@ -113,7 +109,7 @@ That path is no longer the default. If you still see a blank USART3 after a flas
 
 ## Run on Zephyr native_sim (no board)
 
-The same sources build for `native_sim` with `boards/native_sim.conf` (and `boards/native_sim_native_64.conf` for the 64-bit variant). Ethernet TAP is disabled; offloaded sockets bind on the host. The HTTP port is 18080 so it does not need root and does not collide with the PC simulator on 8080.
+The same sources build for `native_sim` with `boards/native_sim.conf` (and `boards/native_sim_native_64.conf` for the 64-bit variant). Ethernet TAP is disabled; offloaded sockets bind on the host. The HTTP port is 18080 so it does not need root.
 
 ```bash
 cd edgeproof-fit
